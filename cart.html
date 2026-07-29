@@ -144,7 +144,7 @@
                   </li>
                   <li>
                     <a href="cart.html"
-                      ><i class="fa fa-shopping-cart"></i> Cart</a
+                      id="cart"><i class="fa fa-shopping-cart"></i> Cart</a
                     >
                   </li>
                   <li>
@@ -511,6 +511,20 @@
     const totalPriceFinal = document.querySelector(".total_price_final span");
     const tax = document.querySelector(".eco_tax span").textContent;
 
+    const cartCount = document.getElementById("cart");
+    function updateCartCount() {
+      let data = JSON.parse(localStorage.getItem("item")) || {};
+      let qty = 0;
+
+      Object.values(data).forEach(value => {
+        qty += value.qty;
+      });
+
+      cartCount.innerHTML = `
+        <i class="fa fa-shopping-cart"></i> Cart: ${qty}
+      `
+    }
+
   	Object.keys(data).forEach((key) => {
     const total = parseInt(data[key].price.replace("$", "")) * data[key].qty;
     tbody.innerHTML += `
@@ -549,6 +563,7 @@
   	});
 
     updateTotal();
+    updateCartCount();
 
   function updateTotal() {
     let sum = 0;
@@ -585,6 +600,7 @@
 		localStorage.setItem("item", JSON.stringify(data));
 
     updateTotal();
+    updateCartCount();
   }
 
 	function xoa(e) {
@@ -599,6 +615,7 @@
 		localStorage.setItem("item", JSON.stringify(data));
 
     updateTotal();
+    updateCartCount();
 	}
 
 	const btnCong = document.querySelectorAll(".cart_quantity_up");

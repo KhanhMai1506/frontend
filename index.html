@@ -89,7 +89,7 @@
 								<li><a href=""><i class="fa fa-user"></i> Account</a></li>
 								<li><a href=""><i class="fa fa-star"></i> Wishlist</a></li>
 								<li><a href="checkout.html"><i class="fa fa-crosshairs"></i> Checkout</a></li>
-								<li><a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+								<li><a href="cart.html" id="cart"><i class="fa fa-shopping-cart"></i> Cart</a></li>
 								<li><a href="login.html"><i class="fa fa-lock"></i> Login</a></li>
 							</ul>
 						</div>
@@ -1070,6 +1070,23 @@
 <script>
 	let element = document.querySelectorAll(".productinfo .add-to-cart");
 	let objCha = JSON.parse(localStorage.getItem("item")) || {};
+	const cartCount = document.getElementById("cart");
+
+	function updateCartCount() {
+		let data = JSON.parse(localStorage.getItem("item")) || {};
+		let qty = 0;
+
+		Object.values(data).forEach(value => {
+			qty += value.qty;
+		});
+
+		cartCount.innerHTML = `
+			<i class="fa fa-shopping-cart"></i> Cart: ${qty}
+		`;
+	}
+
+	updateCartCount();
+
 	element.forEach(item => {
 		item.addEventListener("click", (e) => {
 			e.preventDefault();
@@ -1094,6 +1111,7 @@
 			}
 
 			localStorage.setItem("item", JSON.stringify(objCha))
+			updateCartCount();
 			console.log(objCha);
 		})
 	});
